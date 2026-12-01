@@ -9,7 +9,7 @@ insert into app_role (name, permissions, is_system, user_count) values
 on conflict (name) do nothing;
 
 insert into app_user (id, username, full_name, email, department, role, assigned_entities, status, mfa_enabled, last_login) values
-  ('USR-001', 'admin', 'System Administrator', 'admin@kenzepm.local', 'Group Administration', 'Super Administrator', '["ALL_ENTITIES"]'::jsonb, 'ACTIVE', false, '2026-12-01T11:31:43.840582'),
+  ('USR-001', 'admin', 'System Administrator', 'admin@kenzepm.local', 'Group Administration', 'Super Administrator', '["ALL_ENTITIES"]'::jsonb, 'ACTIVE', false, '2026-12-01T12:35:57.918552'),
   ('USR-002', 'test admin', 'Test Admin', 'Test@kenzEPM.kenzaihub.io', 'Finance', 'Group Financial Controller', '["ALL_ENTITIES"]'::jsonb, 'ACTIVE', false, '2026-11-30 11:24:44')
 on conflict (id) do nothing;
 
@@ -214,18 +214,18 @@ on conflict (id) do nothing;
 insert into fx_setting (id, config) values (1, '{"active_method": "IAS_21_FLOW_BASED", "period_methods": {"2026.P09": "IAS_21_FLOW_BASED"}, "group_presentation_currency": "SAR", "cta_balance_sheet_account": "340000", "cta_pl_difference_account": "710000", "opening_flow_code": "F00", "movement_flow_code": "F10", "cta_flow_code": "F80", "closing_flow_code": "F99", "account_rate_rules": [{"account_type": "AST", "statement": "BALANCE_SHEET", "rate_type": "CLOSING_SPOT", "rate_label": "Closing Spot (CR)", "time_basis": "POINT_IN_TIME", "time_label": "Period End", "diff_target": "340000"}, {"account_type": "LEQ", "statement": "BALANCE_SHEET", "rate_type": "CLOSING_SPOT", "rate_label": "Closing Spot (CR)", "time_basis": "POINT_IN_TIME", "time_label": "Period End", "diff_target": "340000"}, {"account_type": "EQT", "statement": "BALANCE_SHEET", "rate_type": "HISTORICAL", "rate_label": "Historical", "time_basis": "HISTORICAL", "time_label": "Acquisition", "diff_target": "340000"}, {"account_type": "INC", "statement": "INCOME_STATEMENT", "rate_type": "PERIOD_AVERAGE", "rate_label": "Average (AR)", "time_basis": "PERIOD", "time_label": "PTD Avg", "diff_target": "710000"}, {"account_type": "EXP", "statement": "INCOME_STATEMENT", "rate_type": "PERIOD_AVERAGE", "rate_label": "Average (AR)", "time_basis": "PERIOD", "time_label": "PTD Avg", "diff_target": "710000"}, {"account_type": "CTA", "statement": "BALANCE_SHEET", "rate_type": "RESIDUAL", "rate_label": "Residual Plug", "time_basis": "RESIDUAL", "time_label": "Balancing", "diff_target": "340000"}], "auto_sync_interval_hours": 1, "last_sync_timestamp": "2026-09-30 17:15:22", "last_sync_status": "SUCCESS"}'::jsonb) on conflict (id) do nothing;
 
 insert into icmr_match (year, period, seller_entity, buyer_entity, type, seller_account, buyer_account, seller_reported_sar, buyer_reported_sar, variance_sar, status, ai_explanation) values
-  (2026, 'P09', 'JED_LOGISTICS', 'DXB_TECH', 'TRADE_RECEIVABLE_PAYABLE', '113000', '212000', 850000.0, 847430.0, 2570.0, 'Tolerance', 'COMMERCIAL_TIMING_VARIANCE within group tolerance (5,000). Auto-cleared to Account 710000.'),
-  (2026, 'P09', 'KENZ_HOLDING', 'KENZ_UAE', 'TRADE_RECEIVABLE_PAYABLE', '113000', '212000', 1000000.0, 949999.66, 50000.34, 'Disputed', 'Disputed variance of 50,000.34 SAR exceeds tolerance.'),
-  (2026, 'P09', 'SA_HOLDING', 'RYD_TRADING', 'LOAN_RECEIVABLE', '113000', '212000', 4500000.0, 4500000.0, 0.0, 'Matched', 'Perfect match (4,500,000.00 SAR).'),
-  (2026, 'P09', 'JED_LOGISTICS', 'DXB_TECH', 'TRADE_REVENUE_COGS', '420000', '520000', 850000.0, 847430.0, 2570.0, 'Tolerance', 'Reconciled at IAS 21 Average rate.'),
-  (2026, 'P09', 'KENZ_INDIA', 'KENZ_UAE', 'TRADE_REVENUE_COGS', '420000', '520000', 494444.44, 494444.44, 0.0, 'Matched', 'Variance 0.00 SAR.')
+  (2026, 'P09', 'JED_LOGISTICS', 'DXB_TECH', 'TRADE_RECEIVABLE_PAYABLE', '113000', '212000', 850000.0, 847430.0, 2570.0, 'VARIANCE_WITHIN_TOLERANCE', 'COMMERCIAL_TIMING_VARIANCE within group tolerance (5,000). Auto-cleared to Account 710000.'),
+  (2026, 'P09', 'KENZ_HOLDING', 'KENZ_UAE', 'TRADE_RECEIVABLE_PAYABLE', '113000', '212000', 1000000.0, 949999.66, 50000.34, 'DISPUTED', 'Disputed variance of 50,000.34 SAR exceeds tolerance (TRADE_RECEIVABLE_PAYABLE).'),
+  (2026, 'P09', 'SA_HOLDING', 'RYD_TRADING', 'LOAN_RECEIVABLE', '113000', '212000', 4500000.0, 4500000.0, 0.0, 'MATCHED', 'Perfect match (4,500,000.00 SAR). Bilateral AR/AP verified from source ledgers.'),
+  (2026, 'P09', 'JED_LOGISTICS', 'DXB_TECH', 'TRADE_REVENUE_COGS', '420000', '520000', 850000.0, 847430.0, 2570.0, 'VARIANCE_WITHIN_TOLERANCE', 'Reconciled at IAS 21 Average rate; variance 2,570.00 SAR.'),
+  (2026, 'P09', 'KENZ_INDIA', 'KENZ_UAE', 'TRADE_REVENUE_COGS', '420000', '520000', 494444.44, 494444.44, 0.0, 'MATCHED', 'Reconciled at IAS 21 Average rate; variance 0.00 SAR.')
 on conflict (id) do nothing;
 
 insert into elimination_rule (rule_id, name, active, dr, cr, clearing, tolerance) values
   ('RULE_ELIM_AR_AP', 'Intercompany Trade Payables & Receivables Elimination', true, '212000', '113000', '710000', 5000.0),
   ('RULE_ELIM_REV_COGS', 'Intercompany Revenue & Cost of Sales Elimination', true, '420000', '520000', '710000', 5000.0),
   ('RULE_ELIM_LOANS', 'Intercompany Bilateral Financing & Loan Elimination', true, '212000', '113000', '710000', 0.0),
-  ('RULE_ELIM_UPII', 'Unrealized Profit in Ending Inventory & Fixed Assets', true, '510000', '114000', NULL, 0.0),
+  ('RULE_ELIM_UPII', 'Unrealized Profit in Ending Inventory & Fixed Assets (UPII)', true, '510000', '114000', NULL, 0.0),
   ('RULE_ELIM_DIVIDENDS', 'Intercompany Dividend Income & Distribution Elimination', true, '720000', '330000', NULL, 0.0)
 on conflict (rule_id) do nothing;
 
@@ -245,8 +245,8 @@ insert into upii_item (upi_code, year, period, buyer, seller, ending_stock, marg
 on conflict (upi_code) do nothing;
 
 insert into validation_rule (rule_id, name, rule_type, threshold, formula, active) values
-  ('VAL_BS_ZERO', 'Balance Sheet Zero Equilibrium', 'BUILTIN', 0.0, '', true),
-  ('VAL_IC_BALANCE', 'Intercompany Rev/COGS Elimination', 'BUILTIN', 2570.0, '', true),
+  ('VAL_BS_ZERO', 'Balance Sheet Zero Equilibrium Check', 'BUILTIN', 0.0, '', true),
+  ('VAL_IC_BALANCE', 'Intercompany Revenue/COGS Elimination', 'BUILTIN', 2570.0, '', true),
   ('VAL_COI_EQUITY', 'IFRS 10 Investment Elim / Goodwill / NCI', 'BUILTIN', 0.0, '', true),
   ('VAL_FX_CTA', 'IAS 21 CTA Reconciliation', 'BUILTIN', 0.0, '', true),
   ('VAL_ZAKAT', 'ZATCA Zakat Base Integrity', 'BUILTIN', 0.0, '', true),
@@ -280,7 +280,7 @@ insert into tenant (id, name, is_default, currency, standard, status) values
 on conflict (id) do nothing;
 
 insert into zakat_schedule (year, period, reference, status, currency, consolidated_zakat_base, estimated_zakat_hijri, estimated_zakat_gregorian, additions, deductions) values
-  (2026, 'P09', 'SA-ZATCA-HOLDING-2026', 'READY_FOR_AUDIT', 'SAR', 109273400.45, 2731835.01, 2796550.58, '[{"label": "Paid-up Share Capital", "amount": 80000000.0}, {"label": "Statutory Reserves", "amount": 15000000.0}, {"label": "Retained Earnings (Prior Years)", "amount": 44132999.56}, {"label": "Current Period Adjusted Net Profit (350000)", "amount": 25966808.04}, {"label": "Non-Controlling Interests (360000)", "amount": 5945217.5}, {"label": "Long-Term Bank Financing", "amount": 25000000.0}, {"label": "Employees End of Service (EOSB)", "amount": 3500000.0}]'::jsonb, '[{"label": "Net Property, Plant & Equipment (PPE)", "amount": 79341499.65}, {"label": "Statutory Goodwill Recognized", "amount": 10905647.22}, {"label": "Intercompany Investments Deducted via Elimination", "amount": 71250000.0}]'::jsonb)
+  (2026, 'P09', 'SA-ZATCA-HOLDING-2026', 'READY_FOR_AUDIT', 'SAR', 109273400.45, 2731835.01, 2796550.58, '{"total_additions_sar": 199520547.32, "share_capital_sar": 80000000.0, "statutory_reserves_sar": 15000000.0, "retained_earnings_sar": 44132999.56, "current_year_net_profit_sar": 25966808.04, "nci_equity_sar": 5945217.5, "long_term_loans_sar": 25000000.0, "eosb_provisions_sar": 3500000.0}'::jsonb, '{"total_deductions_sar": 90247146.87, "net_ppe_sar": 79341499.65, "goodwill_sar": 10905647.22, "intercompany_investments_deducted_via_elimination_sar": 71250000.0}'::jsonb)
 on conflict (year,period) do nothing;
 
 insert into model_dimension (key, name, pk, members) values

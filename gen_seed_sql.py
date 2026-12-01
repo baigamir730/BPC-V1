@@ -102,8 +102,8 @@ insert("tenant", ["id","name","is_default","currency","standard","status"],
 z = A.zakat(period="P09", year=2026)
 insert("zakat_schedule", ["year","period","reference","status","currency","consolidated_zakat_base","estimated_zakat_hijri","estimated_zakat_gregorian","additions","deductions"],
     [{"year":2026,"period":"P09","reference":z["reference"],"status":z["status"],"currency":"SAR",
-      "consolidated_zakat_base":z["consolidated_zakat_base"],"estimated_zakat_hijri":z["estimated_zakat_hijri"],
-      "estimated_zakat_gregorian":z["estimated_zakat_gregorian"],"additions":z["additions"],"deductions":z["deductions"]}], "(year,period) do nothing")
+      "consolidated_zakat_base":z["consolidated_zakat_base_sar"],"estimated_zakat_hijri":z["estimated_zakat_due_hijri_sar"],
+      "estimated_zakat_gregorian":z["estimated_zakat_due_gregorian_sar"],"additions":z["additions"],"deductions":z["deductions"]}], "(year,period) do nothing")
 insert("model_dimension", ["key","name","pk","members"], A.dims_catalog()["dimensions"], "(key) do nothing")
 
 with open(OUT, "w", encoding="utf-8") as f:
