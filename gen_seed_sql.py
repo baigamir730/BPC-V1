@@ -58,7 +58,7 @@ rows = build_grid()
 accts = [{"code":r["account_code"],"name_en":r["name_en"],"name_ar":r["name_ar"],"sac_type":r["type"],
           "statement":r["statement"],"parent_code":r["parent_code"],"order_seq":r["order_seq"],
           "icp_required":r["account_code"] in ("113000","212000","122000","420000","520000","720000"),
-          "flow_required":True,"elim_target":None,"normal_balance":"DEBIT" if r["type"] in ("AST","EXP") else "CREDIT",
+          "flow_required":True,"elim_target":r.get("elim_target"),"normal_balance":"DEBIT" if r["type"] in ("AST","EXP") else "CREDIT",
           "zakat_relevance":"ZAKAT_BASE_ADDITION" if r["account_code"] in ("221000","222000","310000","320000","330000") else ("DEDUCTIBLE_CAPITAL_ASSET" if r["account_code"] in ("121000","123000") else "NON_DEDUCTIBLE")} for r in rows]
 insert("account", ["code","name_en","name_ar","sac_type","statement","parent_code","order_seq","icp_required","flow_required","elim_target","zakat_relevance","normal_balance"], accts, "(code) do nothing")
 gv = [{"account_code":r["account_code"],"year":2026,"period":"P09","currency":"SAR",

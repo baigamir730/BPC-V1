@@ -64,14 +64,28 @@ _W = {"SA_HOLDING":0.34,"RYD_TRADING":0.14,"JED_LOGISTICS":0.10,"US_GLOBAL":0.12
 def _entities(local):
     return {c: round(local * w, 2) for c, w in _W.items()}
 
+_CODES = {r[0] for r in _ROWS}
+# Elimination-target links (IC accounts that net against each other / COI)
+_ELIM_TARGET = {"113000":"212000","212000":"113000","122000":"310000",
+                "420000":"520000","520000":"420000","720000":"330000"}
+
+def _parent(code):
+    """Resolve the COA rollup parent for a 6-digit account code."""
+    if code[1:] == "00000":            # top-level control (100000, 200000, …)
+        p = None
+    elif code[2:] == "0000":           # sub-total (110000 → 100000)
+        p = code[0] + "00000"
+    else:                               # leaf (111000 → 110000, 112900 → 110000)
+        p = code[:2] + "0000"
+    return p if (p in _CODES) else None
+
 def grid(currency="SAR", fx_rate=1.0):
     rows = []
     for code,en,ar,typ,stmt,order,local,fx,elim,cons in _ROWS:
-        parent = code[:2] + "0000" if not code.endswith("00000") and code[1:] != "00000" else None
         rows.append({
             "account_code": code, "name_en": en, "name_ar": ar, "type": typ,
             "statement": "BALANCE_SHEET" if stmt=="BS" else "INCOME_STATEMENT",
-            "parent_code": None, "order_seq": order,
+            "parent_code": _parent(code), "elim_target": _ELIM_TARGET.get(code), "order_seq": order,
             "local_amount": round(local/fx_rate,2), "fx_amount": round(fx/fx_rate,2),
             "elim_amount": round(elim/fx_rate,2), "eliminations": round(elim/fx_rate,2),
             "consolidated_amount": round(cons/fx_rate,2),
